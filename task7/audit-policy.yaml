@@ -1,0 +1,19 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+rules:
+- level: Metadata
+  namespaces: ["audit-zone"]
+  verbs: ["create", "update", "patch", "delete"]
+  resources:
+  - group: ""
+    resources: ["pods"]
+- level: RequestResponse
+  namespaces: ["audit-zone"]
+  verbs: ["create", "update", "patch", "delete"]
+  resources:
+  - group: ""
+    resources: ["pods"]
+  - group: "constraints.gatekeeper.sh"
+    resources: ["*"]
+  - group: "templates.gatekeeper.sh"
+    resources: ["*"]
